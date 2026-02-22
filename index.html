@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #030407;
+            --bg-secondary: #08090d;
+            --bg-tertiary: #0d0f14;
+            --text: #f0f0f0;
+            --text-secondary: #8b8b8b;
+            --text-muted: #4a4a4a;
+            --accent: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.15);
+            --accent-secondary: #06b6d4;
+            --border: #15171d;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 1.5rem; }
+        
+        /* Header */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: var(--bg-secondary); border-bottom: 1px solid var(--border); margin: -1.5rem -1.5rem 1.5rem -1.5rem; }
+        .logo { font-family: 'JetBrains Mono', monospace; font-size: 1rem; }
+        .logo span { color: var(--accent); }
+        .header-right { display: flex; gap: 1rem; align-items: center; }
+        .search { padding: 0.5rem 1rem; background: var(--bg-tertiary); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 0.85rem; width: 200px; }
+        .avatar { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent), var(--accent-secondary)); border-radius: 8px; }
+
+        /* Layout */
+        .dashboard-grid { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; }
+        
+        /* Sidebar */
+        .sidebar { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; height: fit-content; position: sticky; top: 1.5rem; }
+        .sidebar-title { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+        .nav-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: var(--text-secondary); text-decoration: none; border-radius: 8px; margin-bottom: 0.25rem; transition: all 0.2s; }
+        .nav-item:hover, .nav-item.active { background: var(--bg-tertiary); color: var(--text); }
+        .nav-item.active { border-left: 2px solid var(--accent); }
+        .nav-icon { font-size: 1.1rem; }
+
+        /* Main Content */
+        .main-content { display: flex; flex-direction: column; gap: 1.5rem; }
+        
+        /* Stats Row */
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .stat-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+        .stat-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+        .stat-icon { font-size: 1.2rem; }
+        .stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; font-weight: 600; }
+        .stat-change { font-size: 0.75rem; margin-top: 0.25rem; }
+        .stat-change.positive { color: var(--accent); }
+        .stat-change.negative { color: #ef4444; }
+
+        /* Charts */
+        .charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+        .chart-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .card-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; }
+        
+        /* Placeholder Chart */
+        .chart-area { height: 200px; display: flex; align-items: flex-end; gap: 0.5rem; padding: 1rem 0; }
+        .chart-bar { flex: 1; background: var(--accent); border-radius: 4px 4px 0 0; opacity: 0.8; transition: all 0.3s; }
+        .chart-bar:hover { opacity: 1; }
+        
+        /* List */
+        .list-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .list-item:last-child { border-bottom: none; }
+        .list-info { display: flex; align-items: center; gap: 0.75rem; }
+        .list-icon { width: 40px; height: 40px; background: var(--bg-tertiary); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .list-name { font-weight: 500; }
+        .list-detail { font-size: 0.8rem; color: var(--text-muted); }
+        .list-value { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--accent); }
+
+        /* Activity */
+        .activity-item { display: flex; gap: 1rem; padding: 0.75rem 0; }
+        .activity-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; margin-top: 0.5rem; flex-shrink: 0; }
+        .activity-content { font-size: 0.85rem; color: var(--text-secondary); }
+        .activity-time { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .stats-row { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 1rem; }
+            .search { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"><span>⟨</span>dashboard<span>⟩</span></div>
+            <div class="header-right">
+                <input type="text" class="search" placeholder="Search...">
+                <div class="avatar"></div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <aside class="sidebar">
+                <div class="sidebar-title">Menu</div>
+                <a href="#" class="nav-item active"><span class="nav-icon">◉</span> Dashboard</a>
+                <a href="#" class="nav-item"><span class="nav-icon">◈</span> Analytics</a>
+                <a href="#" class="nav-item"><span class="nav-icon">◇</span> Projects</a>
+                <a href="#" class="nav-item"><span class="nav-icon">○</span> Team</a>
+                <a href="#" class="nav-item"><span class="nav-icon">□</span> Files</a>
+                <a href="#" class="nav-item"><span class="nav-icon">▢</span> Settings</a>
+            </aside>
+
+            <main class="main-content">
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Revenue</span>
+                            <span class="stat-icon">💰</span>
+                        </div>
+                        <div class="stat-value">$24,589</div>
+                        <div class="stat-change positive">↑ 12.5%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Active Users</span>
+                            <span class="stat-icon">👥</span>
+                        </div>
+                        <div class="stat-value">1,234</div>
+                        <div class="stat-change positive">↑ 8.2%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Conversion</span>
+                            <span class="stat-icon">📈</span>
+                        </div>
+                        <div class="stat-value">3.2%</div>
+                        <div class="stat-change negative">↓ 1.1%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Avg. Session</span>
+                            <span class="stat-icon">⏱</span>
+                        </div>
+                        <div class="stat-value">4m 32s</div>
+                        <div class="stat-change positive">↑ 15.3%</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <span class="card-title">Revenue Overview</span>
+                        </div>
+                        <div class="chart-area">
+                            <div class="chart-bar" style="height: 40%"></div>
+                            <div class="chart-bar" style="height: 65%"></div>
+                            <div class="chart-bar" style="height: 45%"></div>
+                            <div class="chart-bar" style="height: 80%"></div>
+                            <div class="chart-bar" style="height: 55%"></div>
+                            <div class="chart-bar" style="height: 90%"></div>
+                            <div class="chart-bar" style="height: 70%"></div>
+                            <div class="chart-bar" style="height: 85%"></div>
+                            <div class="chart-bar" style="height: 60%"></div>
+                            <div class="chart-bar" style="height: 95%"></div>
+                            <div class="chart-bar" style="height: 75%"></div>
+                            <div class="chart-bar" style="height: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <span class="card-title">Top Sources</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-info">
+                                <div class="list-icon">🔍</div>
+                                <div>
+                                    <div class="list-name">Google</div>
+                                    <div class="list-detail">4,521 visits</div>
+                                </div>
+                            </div>
+                            <div class="list-value">42%</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-info">
+                                <div class="list-icon">𝕏</div>
+                                <div>
+                                    <div class="list-name">Twitter</div>
+                                    <div class="list-detail">2,104 visits</div>
+                                </div>
+                            </div>
+                            <div class="list-value">28%</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-info">
+                                <div class="list-icon">📧</div>
+                                <div>
+                                    <div class="list-name">Email</div>
+                                    <div class="list-detail">1,892 visits</div>
+                                </div>
+                            </div>
+                            <div class="list-value">18%</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
